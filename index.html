@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Vivi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Carta */
+.carta {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    animation: aparecer 1.5s ease;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Botones */
+.botones {
+    margin-top: 20px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#si {
+    background-color: #28a745;
+    color: white;
+}
+
+#si:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background-color: #dc3545;
+    color: white;
+    position: absolute;
+}
+
+/* Corazones */
+.corazon {
+    position: absolute;
+    color: red;
+    animation: flotar 5s linear infinite;
+}
+
+@keyframes flotar {
+    from {transform: translateY(0); opacity: 1;}
+    to {transform: translateY(-800px); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h1>Para ti, Vivi ❤️</h1>
+    <p>
+        Sé que te hice sentir mal, y de verdad lo siento.  
+        No fue mi intención lastimarte, pero entiendo que pasó.  
+        Me importas muchísimo y me duele haberte causado eso.  
+        Prometo que voy a cambiar y demostrarte que puedo hacerlo mejor.  
+        No quiero perderte… de verdad significas mucho para mí.  
+    </p>
+
+    <h3>¿Me perdonas? 🥺</h3>
+
+    <div class="botones">
+        <button id="si">Sí ❤️</button>
+        <button id="no">No 😢</button>
+    </div>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="me-voy-contigo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Música al tocar pantalla
+document.body.addEventListener("click", () => {
+    document.getElementById("musica").play();
+});
+
+// Botón NO que huye
+const botonNo = document.getElementById("no");
+
+botonNo.addEventListener("mouseover", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    botonNo.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Botón SÍ
+document.getElementById("si").addEventListener("click", () => {
+    alert("Prometo hacerlo mejor ❤️");
+});
+
+// Corazones flotando
+setInterval(() => {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.top = "100%";
+
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}, 500);
+</script>
+
+</body>
+</html>
